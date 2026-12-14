@@ -1,25 +1,17 @@
+[**◈ C1CAD4**](https://github.com/c1cad4)　/　`AGENTS`　/　`PYTHON`
+
 # CybAgents
 
-сами агенты: их роли, инструменты, память в рамках задач, настройки, жизненный цикл и протоколы взаимодействия.
+**Define what an agent may read or write.**
 
-## Реализовано
+`memory.remember` and `memory.recall` are separate permissions. The advisor uses recall to assemble a limited context and closes the SQLite connection before calling the model adapter.
 
-Неизменяемый контракт агента и явные memory.remember/memory.recall capabilities. Произвольное исполнение кода отсутствует; взаимодействие через вызовы ограниченных методов памяти.
+**Test locally** · Python 3.12+
 
-## Проверка
-
-```bash
+```sh
 python3 -m unittest discover -s tests -v
 ```
 
+---
 
-## Интеграция
-
-[Сквозной API и UI](https://github.com/c1cad4/CybCore) · [Карта экосистемы](https://github.com/c1cad4/cybOS)
-
-## Advisor
-
-Advisor использует агента с memory.recall для чтения знаний, ограничивает контекст
-и вызывает переданный адаптер модели. Во время сетевого вызова SQLite-соединение
-закрыто. В CybCore это подключено к /ask; адаптер и ошибки протокола находятся
-в CybCore/local_model.py. Capabilities копируются в immutable tuple.
+[Source](cybagents/) · [Tests](tests/) · [CybCore API](https://github.com/c1cad4/CybCore) · [License](LICENSE)
